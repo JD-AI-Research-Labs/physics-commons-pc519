@@ -13,10 +13,10 @@ import zipfile
 DIGEST = 'ddce508adcb31f3612087620c93a601bf8ab568646cbbb00b90609f6dcd45ee7'
 # (minimum, median, maximum) coordinate of the colored trace in each small band.
 READINGS = {
-    '140 ns at -1': (1035, 1040, 1049), '120 ns at -1': (1134, 1144, 1151),
+    '140 ns at -1': (1035, 1040, 1049), '120 ns at -1': (1133, 1144, 1151),
     '140 ns at -6': (1295, 1303, 1312), '120 ns at -6': (1231, 1240, 1247),
-    'DE 10k': (348, 353, 358), 'DE 100k': (352, 357, 362),
-    'stack 10k': (320, 326, 331), 'stack 100k': (348, 353.5, 359),
+    'DE 10k': (348, 353, 358), 'DE 100k': (352, 356.5, 361),
+    'stack 10k': (320, 326, 331), 'stack 100k': (348, 354, 359),
     'S3e endpoint': (952, 956, 959), 'S3c bottom': 341,
 }
 
@@ -43,11 +43,20 @@ def measure(image, box, color, axis):
 
 
 def extract(path):
+    from PIL import Image
     from pypdf import PdfReader
     assert hashlib.sha256(path.read_bytes()).hexdigest() == DIGEST
     doc = PdfReader(path)
-    s3 = doc.pages[11].images[0].image.convert('RGB')
-    s7 = doc.pages[15].images[0].image.convert('RGB')
+    # Some versions of pypdf re-encode JPEGs when reading page.images.
+    # Decode the original DCT streams once, preserving marker colors.
+    def original(page, name):
+        stream = doc.pages[page]['/Resources']['/XObject'][name]
+        assert stream['/Filter'] == '/DCTDecode' and stream['/ColorSpace'] == '/DeviceRGB'
+        with Image.open(io.BytesIO(stream.get_data())) as image:
+            return image.convert('RGB')
+
+    s3 = original(11, '/X3')
+    s7 = original(15, '/X7')
     assert s3.size == (1429, 1099) and s7.size == (1429, 608)
     got = {}
     for name, row in [('-1', 735), ('-6', 882)]:

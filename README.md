@@ -28,7 +28,7 @@ In einem atomistischen Vergleich bei 300 K ergaben vier unabhängige Simulatione
 
 Eine eigene elektronische Rechnung an einer 30-Atom-Zelle bestimmt den Spannungsunterschied ohne Zuordnung pauschaler Ladungen zu einzelnen Atomen. Verschiebt man die Ionen in zwei entgegengesetzte Richtungen, ergibt die halbe Differenz der PTO-Schichtspannungen **−73,64 mV** bei Mittelung über eine Gitterperiode. Auf dem dichteren elektronischen Rechengitter sind es −78,47 mV. Die Atompositionen waren dafür festgehalten. Der Versuch bestimmt, wie die Spannung auf diese Bewegung reagiert. Für die Gleichgewichtskapazität muss man zusätzlich bestimmen, wie die Ionen auf eine geänderte Elektrodenladung reagieren. [Elektronische Rechnung und Reproduktion](dft-voltage.md) · [Unabhängige Prüfung der räumlichen Mittelung](dft-readout-audit.md)
 
-Diese Beweise beantworten die thermodynamische Existenzfrage für die angegebenen Hamiltonmodelle und elektrischen Randbedingungen. Der Katalog führt die Frage als umstritten und sieht fachliche Begutachtung vor. [Arbeitsprotokoll](log.md)
+Diese Beweise beantworten die thermodynamische Existenzfrage für die angegebenen Hamiltonmodelle und elektrischen Randbedingungen. Physics Commons führt [Beitrag #122](https://github.com/OpenRSI-Foundation/physics-commons/issues/122) am 23. Dezember 2026 mit dem Status **AI-checked**. Für einen abgegrenzten Teil der Aufgabe gibt es inzwischen ein Prüfprogramm. Der Status bezieht sich auf die eingereichte Fassung. [Arbeitsprotokoll](log.md)
 
 ## Reproduzieren
 
